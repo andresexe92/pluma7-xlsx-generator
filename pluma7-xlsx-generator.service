@@ -1,0 +1,34 @@
+# ============================================================
+# Template del servicio systemd — Pluma7 XLSX Generator
+# ============================================================
+# Este archivo es un TEMPLATE. El instalador.py lo personaliza
+# y copia a /etc/systemd/system/pluma7-xlsx-generator.service
+#
+# Placeholders (reemplazados por el instalador):
+#   {DIRECTORIO}  → Ruta de instalación (ej: /srv/python)
+#   {PUERTO}      → Puerto del servicio (ej: 8085)
+#   {USUARIO}     → Usuario del sistema (ej: www-data)
+#   {OUTPUT_DIR}  → Directorio de salida XLSX
+#   {LOG_DIR}     → Directorio de logs
+# ============================================================
+
+[Unit]
+Description=Pluma7 XLSX Generator (Python {PUERTO})
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User={USUARIO}
+Group={USUARIO}
+WorkingDirectory={DIRECTORIO}
+ExecStart={DIRECTORIO}/venv/bin/python {DIRECTORIO}/generador_de_xlsx.py
+Environment=XLSX_GENERATOR_PORT={PUERTO}
+Environment=XLSX_OUTPUT_DIR={OUTPUT_DIR}
+Environment=XLSX_LOG_DIR={LOG_DIR}
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
